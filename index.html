@@ -1,0 +1,11 @@
+<!doctype html><html lang="pt-BR"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="no-referrer"><title>Painel da casa</title>
+<style>body{margin:0;min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:24px;box-sizing:border-box;text-align:center;font:18px system-ui;color:#1D2024;background:#fff}h1{font-size:28px;margin:0}a{margin-top:12px;padding:16px 28px;border-radius:28px;background:#1D2024;color:#fff;font-weight:600;text-decoration:none}</style>
+<h1 id="t">Voltando para o iPad…</h1><p id="p">Fique no mesmo Wi‑Fi do iPad.</p><a id="a" hidden>Continuar</a>
+<script>
+// Recebe a confirmacao do Spotify e repassa ao iPad, que so existe dentro da casa. Nao guarda nada; so aceita enderecos de rede local.
+const q=new URLSearchParams(location.search),s=q.get('state')||'',m=/^(\d{1,3})-(\d{1,3})-(\d{1,3})-(\d{1,3})_[\w]{16,64}$/.exec(s),o=m&&m.slice(1,5).map(Number);
+const local=o&&o.every(n=>n<256)&&(o[0]===10||(o[0]===192&&o[1]===168)||(o[0]===172&&o[1]>15&&o[1]<32));
+history.replaceState(null,'',location.pathname);
+if(local&&(q.get('code')||q.get('error'))){const u=`http://${o.join('.')}:8080/volta?`+new URLSearchParams(q.get('code')?{code:q.get('code'),state:s}:{error:q.get('error'),state:s});a.href=u;a.hidden=false;location.replace(u)}
+else{t.textContent='Abra pelo iPad';p.textContent='Toque em “Entrar com outra conta” no painel e aponte a câmera para o código.'}
+</script></html>
